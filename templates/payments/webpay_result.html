@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Resultado del Pago Webpay{% endblock %}
+
+{% block content %}
+<style>
+  .wrap-pay {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 0 16px;
+  }
+
+  .card-pay {
+    background:#1f2937;
+    border-radius:14px;
+    padding:28px 22px;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+
+  .card-pay h2 {
+    color:#a78bfa;
+    margin:0 0 14px;
+    text-align:center;
+    font-size:24px;
+  }
+
+  .msg {
+    text-align:center;
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:20px;
+  }
+  .msg.ok { color:#34d399; }
+  .msg.err { color:#f87171; }
+
+  table.result {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    background:#111827;
+    border-radius:12px;
+    overflow:hidden;
+  }
+
+  table.result th, table.result td {
+    padding:12px 14px;
+    border-bottom:1px solid #1f2937;
+    font-size:14px;
+  }
+  table.result th {
+    background:#1e293b;
+    color:#a78bfa;
+    font-weight:600;
+    width:45%;
+  }
+  table.result td {
+    color:#e5e7eb;
+  }
+
+  .btn {
+    display:inline-block;
+    margin-top:18px;
+    background:#a78bfa;
+    color:#111827;
+    padding:10px 20px;
+    border-radius:8px;
+    font-weight:700;
+    text-decoration:none;
+    transition:.2s ease;
+  }
+  .btn:hover {
+    background:#8b5cf6;
+    color:#fff;
+  }
+
+  .extra-info {
+    text-align:center;
+    margin-top:10px;
+    color:#94a3b8;
+    font-size:13px;
+  }
+</style>
+
+<div class="wrap-pay">
+  <div class="card-pay">
+    <h2>Resultado del Pago</h2>
+
+    {% if ok %}
+      <p class="msg ok">✔️ Pago Autorizado Correctamente</p>
+    {% else %}
+      <p class="msg err">❌ Pago Rechazado — Estado: {{ status|default:"—" }}</p>
+    {% endif %}
+
+    <table class="result">
+      <tr>
+        <th>Orden de Compra</th>
+        <td>{{ buy_order|default:"—" }}</td>
+      </tr>
+      <tr>
+        <th>Monto</th>
+        <td>${{ amount|default:"—" }}</td>
+      </tr>
+      <tr>
+        <th>ID de Sesión</th>
+        <td>{{ session_id|default:"—" }}</td>
+      </tr>
+      <tr>
+        <th>Código de Autorización</th>
+        <td>{{ auth_code|default:"—" }}</td>
+      </tr>
+      <tr>
+        <th>Últimos Dígitos Tarjeta</th>
+        <td>{{ last4|default:"—" }}</td>
+      </tr>
+      <tr>
+        <th>Tipo de Pago</th>
+        <td>{{ payment_type|default:"—" }}</td>
+      </tr>
+      <tr>
+        <th>Cuotas</th>
+        <td>{{ installments|default:"0" }}</td>
+      </tr>
+      <tr>
+        <th>Estado Webpay</th>
+        <td>{{ status|default:"—" }}</td>
+      </tr>
+    </table>
+
+    <div style="text-align:center; margin-top:20px;">
+      <a href="{% url 'panel_turno' %}" class="btn">⬅️ Volver al Panel</a>
+      <p class="extra-info">
+        El registro del pago quedará almacenado automáticamente.
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

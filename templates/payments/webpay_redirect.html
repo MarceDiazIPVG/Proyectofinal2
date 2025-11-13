@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Redirigiendo a Webpay…{% endblock %}
+
+{% block content %}
+<style>
+  .wrap-pay {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 0 16px;
+  }
+  .card-pay {
+    background:#1f2937;
+    border-radius:14px;
+    padding:24px 20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+    text-align:center;
+  }
+  .card-pay h2 {
+    color:#e5e7eb;
+    margin:0 0 8px;
+    font-size:22px;
+  }
+  .card-pay p {
+    color:#9ca3af;
+    margin:4px 0 12px;
+    font-size:14px;
+  }
+  .spinner {
+    margin:18px auto 10px;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    border:3px solid #4b5563;
+    border-top-color:#a78bfa;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .btn {
+    background:#a78bfa;
+    color:#111827;
+    border:none;
+    padding:9px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:14px;
+    margin-top:10px;
+  }
+  .btn:hover {
+    background:#8b5cf6;
+    color:#fff;
+  }
+  .mini-text {
+    font-size:12px;
+    color:#6b7280;
+    margin-top:6px;
+  }
+</style>
+
+<div class="wrap-pay">
+  <div class="card-pay">
+    <h2>Conectando con Webpay…</h2>
+    <p>Estamos redirigiendo el pago al portal seguro de Webpay.</p>
+
+    <div class="spinner"></div>
+
+    <p class="mini-text">
+      No cierres esta ventana. Si no eres redirigido automáticamente en unos segundos,
+      haz clic en el botón:
+    </p>
+
+    <form id="webpayForm" action="{{ url_tbk }}" method="POST">
+      <input type="hidden" name="token_ws" value="{{ token_ws }}">
+      <button type="submit" class="btn">Pagar con Webpay</button>
+      <noscript>
+        <p class="mini-text" style="margin-top:10px;">
+          JavaScript está deshabilitado, por favor presiona el botón para continuar.
+        </p>
+      </noscript>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Auto-submit del formulario al cargar la página
+  window.addEventListener('load', function () {
+    const form = document.getElementById('webpayForm');
+    if (form) {
+      form.submit();
+    }
+  });
+</script>
+{% endblock %}
